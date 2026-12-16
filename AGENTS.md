@@ -17,6 +17,9 @@ and Fleet never reaches into this module's internals.
   reconciliation for one gateway on one target cluster.
 - `pin/` - the pinned OpenShell release coordinates
   (`pin/OPENSHELL_VERSION`) and their parsed form.
+- `chart.go` - the module-root package embedding the vendored chart and
+  materializing it to a directory for the helm CLI
+  (`hypershell.MaterializeChart`).
 - `charts/openshell/` - the vendored upstream OpenShell chart, replaced
   wholesale by `make vendor-openshell-chart`. Do not hand-edit; local
   patches are a deliberate follow-up, not the current model.
