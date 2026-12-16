@@ -1,0 +1,6 @@
+.worktree/
+/bin/
+/dist/
+*.test
+*.out
+coverage.txt
