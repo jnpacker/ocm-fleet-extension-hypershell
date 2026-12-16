@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package ocm.hypershell.v1alpha;
+
+import "buf/validate/validate.proto";
+import "google/api/field_behavior.proto";
+
+// OpenShellGatewaySpec defines the desired state of an OpenShell gateway.
+// This is the canonical spec used by both the managed resource API and
+// the delivery agent. It is intentionally typed and narrow: authority
+// boundaries (images, versions) default to the extension's pinned
+// release, and callers may only override what the fields below allow.
+message OpenShellGatewaySpec {
+  // Name of the gateway. Only used for direct, non-managed deliveries
+  // where there is no envelope identity to draw a name from. For managed
+  // resources the resource's own name is authoritative and this field is
+  // ignored -- so it must not be required here.
+  string name = 1 [(google.api.field_behavior) = OPTIONAL];
+
+  // OpenShell release the gateway runs. Empty selects the extension's
+  // pinned release.
+  string openshell_version = 2 [
+    (google.api.field_behavior) = OPTIONAL,
+    (buf.validate.field).string = {
+      ignore_empty: true,
+      pattern: "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.]+)?$"
+    }
+  ];
+
+  // Fully-qualified gateway image override (registry/repository:tag or
+  // @digest). Empty uses the pinned release image.
+  string gateway_image = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // Fully-qualified supervisor image override. Empty uses the pinned
+  // release image.
+  string supervisor_image = 4 [(google.api.field_behavior) = OPTIONAL];
+
+  // Fully-qualified sandbox runtime image override. The runtime speaks a
+  // versioned boundary protocol with the supervisor, so an override here
+  // must come from the same OpenShell build. Empty uses the pinned
+  // release image.
+  string sandbox_runtime_image = 5 [(google.api.field_behavior) = OPTIONAL];
+}
